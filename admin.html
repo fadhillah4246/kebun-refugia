@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Reservasi Kebun Refugia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script defer src="admin.js"></script>
+</head>
+<body class="admin-page">
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">✿</span><span>KEBUN <b>REFUGIA</b><small>ADMIN RESERVASI</small></span></a><a class="admin-link" href="index.html">← Kembali ke website</a></header>
+  <main class="admin-main">
+    <section class="admin-login" id="login-panel">
+      <p class="eyebrow">AREA PENGELOLA</p><h1>Login admin</h1><p class="muted">Masuk menggunakan akun admin yang sudah dibuat di Supabase.</p>
+      <form id="login-form"><label>Email<input name="email" type="email" required autocomplete="username" placeholder="admin@email.com"></label><label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Password"></label><button class="button button-dark full-button" type="submit">Masuk</button><p class="form-message" id="login-message"></p></form>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="dashboard-heading"><div><p class="eyebrow">PANEL PENGELOLA</p><h1>Data reservasi</h1><p class="muted">Periksa pesanan dan perbarui status reservasi pengunjung.</p></div><button class="button button-dark" id="logout">Keluar</button></div>
+      <div class="dashboard-tools"><input id="search-booking" placeholder="Cari nama atau kode reservasi..."><select id="status-filter"><option value="">Semua status</option><option>Menunggu pembayaran</option><option>Menunggu verifikasi</option><option>Dikonfirmasi</option><option>Ditolak</option></select><button class="button button-dark" id="refresh">Muat ulang</button></div>
+      <p id="admin-message" class="form-message"></p><div class="table-wrap"><table><thead><tr><th>Kode / Pengunjung</th><th>Kunjungan</th><th>Pesanan</th><th>Total</th><th>Pembayaran</th><th>Status reservasi</th><th>Aksi</th></tr></thead><tbody id="reservation-rows"><tr><td colspan="7">Memuat data...</td></tr></tbody></table></div>
+    </section>
+  </main>
+</body>
+</html>

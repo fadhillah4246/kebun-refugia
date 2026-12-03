@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reservasi tiket masuk dan paket wisata Kebun Refugia.">
+  <title>Reservasi Kebun Refugia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#beranda"><span class="brand-mark">✿</span><span>KEBUN <b>REFUGIA</b><small>WISATA ALAM & EDUKASI</small></span></a>
+    <nav><a href="#tentang">Tentang</a><a href="#pilihan">Tiket & Paket</a><a href="#reservasi">Reservasi</a><a href="#kontak">Kontak</a></nav>
+    <a class="admin-link" href="admin.html">Admin ↗</a>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-content">
+        <p class="eyebrow">RUANG UNTUK BERTUMBUH & MENJELAJAH</p>
+        <h1>Temukan jeda,<br><em>di tengah keindahan alam.</em></h1>
+        <p class="hero-copy">Nikmati suasana kebun yang asri, warna-warni bunga, dan pengalaman wisata yang menyenangkan bersama orang tersayang.</p>
+        <a class="button button-light" href="#reservasi">Rencanakan kunjungan <span>↗</span></a>
+      </div>
+      <div class="hero-note"><span>01 / 03</span><span>ALAM · EDUKASI · REKREASI</span></div>
+    </section>
+
+    <section class="intro section-wrap" id="tentang">
+      <div><p class="eyebrow">SELAMAT DATANG</p><h2>Lebih dekat dengan<br><em>keindahan alam.</em></h2></div>
+      <p>Kebun Refugia menjadi pilihan untuk menikmati suasana hijau, mengenal beragam tanaman, dan menghabiskan waktu berkualitas. Pilih tiket masuk atau paket wisata sesuai rencana kunjunganmu.</p>
+    </section>
+
+    <section class="offers" id="pilihan">
+      <div class="section-wrap">
+        <div class="section-heading"><div><p class="eyebrow">PILIH PENGALAMANMU</p><h2>Tiket & paket wisata</h2></div><p>Harga dan detail di bawah merupakan contoh awal. Sesuaikan dengan ketentuan resmi pengelola.</p></div>
+        <div class="offer-grid">
+          <article class="offer-card">
+            <div class="offer-icon">✿</div><p class="eyebrow">FLEKSIBEL & MUDAH</p><h3>Tiket Masuk</h3>
+            <p class="offer-desc">Akses menikmati area Kebun Refugia dan suasana alamnya.</p>
+            <div class="price">Rp10.000 <small>/ orang</small></div>
+            <button class="text-button choose-ticket" data-kind="ticket">Pilih tiket <span>→</span></button>
+          </article>
+          <article class="offer-card featured">
+            <div class="offer-icon">❀</div><p class="eyebrow">PENGALAMAN LEBIH</p><h3>Paket Wisata</h3>
+            <p class="offer-desc">Pilihan kunjungan bersama untuk pengalaman wisata yang lebih terarah.</p>
+            <div class="price">Rp25.000 <small>/ orang</small></div>
+            <button class="text-button choose-ticket" data-kind="package">Pilih paket <span>→</span></button>
+          </article>
+        </div>
+        <p class="fine-print">*Harga, fasilitas paket, jam operasional, dan ketentuan kunjungan wajib dikonfirmasi kepada pengelola sebelum website dipublikasikan.</p>
+      </div>
+    </section>
+
+    <section class="booking-section section-wrap" id="reservasi">
+      <div class="booking-aside"><p class="eyebrow">PESAN KUNJUNGAN</p><h2>Mulai rencanakan<br><em>hari istimewamu.</em></h2><p>Isi data reservasi dengan benar. Admin akan memeriksa pesanan dan pembayaranmu sebelum reservasi dikonfirmasi.</p>
+        <div class="steps"><span>01</span> Isi formulir <span>02</span> Transfer manual <span>03</span> Tunggu konfirmasi</div>
+      </div>
+      <form id="reservation-form" class="booking-form">
+        <div class="form-title"><h3>Formulir reservasi</h3><span>Wajib diisi *</span></div>
+        <div class="field-row">
+          <label>Nama lengkap *<input name="customer_name" required maxlength="100" placeholder="Nama sesuai identitas"></label>
+          <label>Nomor WhatsApp *<input name="phone" required maxlength="20" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
+        </div>
+        <label>Email (opsional)<input name="email" type="email" maxlength="150" placeholder="nama@email.com"></label>
+        <div class="field-row">
+          <label>Tanggal kunjungan *<input name="visit_date" type="date" required></label>
+          <label>Jenis reservasi *
+            <select name="booking_type" id="booking-type" required>
+              <option value="Tiket Masuk">Tiket Masuk</option><option value="Paket Wisata">Paket Wisata</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label>Jumlah pengunjung *<input name="quantity" type="number" min="1" max="100" value="1" required></label>
+          <label>Nama paket (jika memilih paket)<input name="package_name" id="package-name" maxlength="100" placeholder="Contoh: Paket Edukasi"></label>
+        </div>
+        <label>Catatan (opsional)<textarea name="notes" rows="3" maxlength="500" placeholder="Tulis kebutuhan atau pertanyaan khusus..."></textarea></label>
+        <div class="total-box"><span>Estimasi total pembayaran</span><strong id="estimated-total">Rp10.000</strong><small>Biaya dihitung berdasarkan harga contoh pada website.</small></div>
+        <label class="upload-label">Bukti transfer (opsional saat pengajuan)
+          <input name="payment_proof" id="payment-proof" type="file" accept="image/png,image/jpeg,image/webp">
+          <small>Format JPG, PNG, atau WEBP. Maksimal 3 MB. Bukti dapat dikirim setelah transfer.</small>
+        </label>
+        <label class="check-label"><input type="checkbox" required> Saya memastikan data reservasi sudah benar.</label>
+        <button class="button button-dark full-button" type="submit" id="submit-booking">Kirim reservasi <span>→</span></button>
+        <p class="form-message" id="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="payment-strip">
+      <div><p class="eyebrow">PEMBAYARAN MANUAL</p><h2>Konfirmasi dilakukan oleh admin.</h2></div>
+      <p>Setelah mengirim formulir, catat kode reservasi. Admin akan memberikan atau mengonfirmasi instruksi transfer. Reservasi belum dianggap sah sebelum pembayaran diperiksa dan status diubah menjadi dikonfirmasi.</p>
+    </section>
+  </main>
+
+  <footer id="kontak"><div class="footer-brand">KEBUN <b>REFUGIA</b></div><p>Wisata alam, rekreasi, dan edukasi.</p><div class="footer-bottom"><span>© <span id="year"></span> Kebun Refugia</span><span>Informasi resmi: hubungi pengelola wisata.</span></div></footer>
+
+  <dialog id="success-dialog" class="success-dialog">
+    <div class="success-icon">✓</div><p class="eyebrow">RESERVASI TERCATAT</p><h2>Terima kasih!</h2><p>Data reservasi berhasil dikirim. Simpan kode berikut untuk keperluan konfirmasi.</p>
+    <strong id="booking-code" class="booking-code"></strong>
+    <button class="button button-dark full-button" id="close-dialog">Mengerti</button>
+  </dialog>
+</body>
+</html>
