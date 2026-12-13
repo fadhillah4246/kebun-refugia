@@ -12,11 +12,12 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script defer src="script.js"></script>
+  <script defer src="map.js"></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#beranda"><span class="brand-mark">✿</span><span>KEBUN <b>REFUGIA</b><small>WISATA ALAM & EDUKASI</small></span></a>
-    <nav><a href="#tentang">Tentang</a><a href="#pilihan">Tiket & Paket</a><a href="#reservasi">Reservasi</a><a href="#kontak">Kontak</a></nav>
+    <nav><a href="#tentang">Tentang</a><a href="#peta-wisata">Peta Wisata</a><a href="#pilihan">Tiket & Paket</a><a href="#reservasi">Reservasi</a><a href="#kontak">Kontak</a></nav>
     <a class="admin-link" href="admin.html">Admin ↗</a>
   </header>
 
@@ -35,6 +36,32 @@
       <div><p class="eyebrow">SELAMAT DATANG</p><h2>Lebih dekat dengan<br><em>keindahan alam.</em></h2></div>
       <p>Kebun Refugia menjadi pilihan untuk menikmati suasana hijau, mengenal beragam tanaman, dan menghabiskan waktu berkualitas. Pilih tiket masuk atau paket wisata sesuai rencana kunjunganmu.</p>
     </section>
+
+
+    <section class="map-section" id="peta-wisata">
+      <div class="map-heading section-wrap">
+        <div><p class="eyebrow">JELAJAHI AREA WISATA</p><h2>Peta Wisata <em>Kebun Refugia</em></h2></div>
+        <p>Pilih penanda pada peta untuk melihat foto dan nama spot wisata.</p>
+      </div>
+      <div class="map-frame" aria-label="Peta interaktif Kebun Refugia">
+        <img class="map-base" src="assets/peta-kebun-refugia.webp" alt="Foto udara area Kebun Refugia Magetan">
+        <button class="map-pin" style="--x:22.8%;--y:59.7%" data-spot="gazebo-taman" aria-label="Gazebo Taman">1</button>
+        <button class="map-pin" style="--x:53.1%;--y:21.9%" data-spot="gazebo-panorama" aria-label="Gazebo Panorama">2</button>
+        <button class="map-pin" style="--x:49.7%;--y:31.1%" data-spot="spot-foto-cinta" aria-label="Spot Foto Cinta">3</button>
+        <button class="map-pin" style="--x:64.3%;--y:52.2%" data-spot="spot-foto-kupu-kupu" aria-label="Spot Foto Kupu-Kupu">4</button>
+        <button class="map-pin" style="--x:49.3%;--y:77.6%" data-spot="spot-foto-kursi-estetik" aria-label="Spot Foto Kursi Estetik">5</button>
+        <button class="map-pin" style="--x:24.6%;--y:39.1%" data-spot="area-ayunan-taman" aria-label="Area Ayunan Taman">6</button>
+        <button class="map-pin" style="--x:30.4%;--y:88.9%" data-spot="taman-kelinci" aria-label="Taman Kelinci">7</button>
+        <button class="map-pin" style="--x:18.8%;--y:81.7%" data-spot="kolam-renang-refugia" aria-label="Kolam Renang Refugia">8</button>
+        <button class="map-pin" style="--x:74.1%;--y:22%" data-spot="taman-bermain-ceria" aria-label="Taman Bermain Ceria">9</button>
+      </div>
+      <p class="map-note">*Posisi penanda mengikuti perkiraan pada gambar yang diberikan dan dapat disesuaikan kembali.</p>
+    </section>
+    <dialog class="spot-dialog" id="spot-dialog">
+      <button class="spot-close" id="spot-close" aria-label="Tutup">×</button>
+      <img id="spot-photo" src="" alt="Foto spot wisata">
+      <h3 id="spot-name"></h3>
+    </dialog>
 
     <section class="offers" id="pilihan">
       <div class="section-wrap">
