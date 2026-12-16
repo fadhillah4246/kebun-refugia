@@ -34,3 +34,17 @@ outline-offset:3px;
 
 
 .map-note{width:min(1120px,90%);margin:13px auto 0;color:var(--muted);font-size:10px;line-height:1.6}.spot-dialog{border:0;border-radius:10px;padding:12px;width:min(480px,calc(100% - 32px));box-shadow:0 22px 70px #0004;text-align:center}.spot-dialog::backdrop{background:#17251dcc;backdrop-filter:blur(3px)}.spot-dialog img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6px}.spot-dialog h3{font:600 24px 'Playfair Display',serif;color:var(--green);margin:15px 8px 9px}.spot-close{position:absolute;right:20px;top:20px;width:34px;height:34px;border:0;border-radius:50%;background:#fff;color:#26362e;font-size:24px;cursor:pointer;box-shadow:0 2px 10px #0002}@media(max-width:800px){.map-heading{display:block}.map-heading>p{margin-top:12px}.map-frame{width:94%;border-width:4px}..map-pin{width:36px;height:36px;font-size:13px}.map-note{width:94%}}
+.map-frame .map-pin {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: absolute !important;
+  z-index: 999 !important;
+  background-color: #294b3c !important;
+  color: white !important;
+  border: 3px solid white !important;
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 13px !important;
+  line-height: normal !important;
+}
