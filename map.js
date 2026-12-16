@@ -2,35 +2,35 @@
 const spotData = {
   "gazebo-taman": {
     name: "Gazebo Taman",
-    photo: "assets/gazebo-taman.svg"
+    photo: "assets/gazebo%20refugia.png"
   },
   "spot-foto-cinta": {
     name: "Spot Foto Cinta",
-    photo: "assets/spot-foto-cinta.svg"
+    photo: "assets/spot%20foto%20cinta%20refugia.png"
   },
   "spot-foto-kupu-kupu": {
     name: "Spot Foto Kupu-Kupu",
-    photo: "assets/spot-foto-kupu-kupu.svg"
+    photo: "assets/spot%20foto%20kupu-kupu%20refugia.png"
   },
   "spot-foto-kursi-estetik": {
     name: "Spot Foto Kursi Aesthetic",
-    photo: "assets/spot-foto-kursi-estetik.svg"
+    photo: "assets/spot%20foto%20kursi%20aestetic.png"
   },
   "area-ayunan-taman": {
     name: "Area Ayunan Taman",
-    photo: "assets/area-ayunan-taman.svg"
+    photo: "assets/area%20ayunan%20taman.png"
   },
   "taman-kelinci": {
     name: "Area Taman Kelinci",
-    photo: "assets/taman-kelinci.svg"
+    photo: "assets/area%20taman%20kelinci.png"
   },
   "kolam-renang-refugia": {
     name: "Area Kolam Renang",
-    photo: "assets/kolam-renang-refugia.svg"
+    photo: "assets/are%20kolam%20renang.png"
   },
   "taman-bermain-ceria": {
     name: "Area Taman Bermain",
-    photo: "assets/taman-bermain-ceria.svg"
+    photo: "assets/area%20taman%20bermain.png"
   }
 };
 
