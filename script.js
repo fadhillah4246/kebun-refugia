@@ -3,7 +3,10 @@ const clientReady = window.supabase && window.SUPABASE_URL.startsWith("https://"
   !window.SUPABASE_URL.includes("YOUR-PROJECT") &&
   window.SUPABASE_ANON_KEY && !window.SUPABASE_ANON_KEY.includes("YOUR_");
 const db = clientReady ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY) : null;
-const PRICE = { "Tiket Masuk": Number(window.APP_CONFIG?.ticketPrice || 10000), "Paket Wisata": Number(window.APP_CONFIG?.packagePrice || 25000) };
+const PRICE = {
+  "Tiket Anak-anak": 5000,
+  "Tiket Dewasa": 10000
+};
 
 function rupiah(value) {
   return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(value);
@@ -19,7 +22,7 @@ dateInput.min = new Date().toISOString().slice(0, 10);
 $("#booking-type").addEventListener("change", updateTotal);
 $('[name="quantity"]').addEventListener("input", updateTotal);
 document.querySelectorAll(".choose-ticket").forEach(button => button.addEventListener("click", () => {
-  $("#booking-type").value = button.dataset.kind === "package" ? "Paket Wisata" : "Tiket Masuk";
+  $("#booking-type").value = button.dataset.kind === "child" ? "Tiket Anak-anak" : "Tiket Dewasa";
   updateTotal();
   $("#reservasi").scrollIntoView({ behavior: "smooth" });
 }));
