@@ -109,18 +109,31 @@
           <label>Nomor WhatsApp *<input name="phone" required maxlength="20" inputmode="tel" placeholder="08xxxxxxxxxx"></label>
         </div>
         <label>Email (opsional)<input name="email" type="email" maxlength="150" placeholder="nama@email.com"></label>
-        <div class="field-row">
-          <label>Tanggal kunjungan *<input name="visit_date" type="date" required></label>
-          <label>Jenis reservasi *
-            <select name="booking_type" id="booking-type" required>
-  <option value="Tiket Anak-anak">Tiket Anak-anak</option>
-  <option value="Tiket Dewasa">Tiket Dewasa</option>
-</select>
-          </label>
-        </div>
-        <div class="field-row">
-          <label>Jumlah pengunjung *<input name="quantity" type="number" min="1" max="100" value="1" required></label>
-        </div>
+        <
+<div class="field-row">
+  <label>Tanggal kunjungan *
+    <input name="visit_date" type="date" required>
+  </label>
+</div>
+
+<div class="field-row">
+  <label>
+    Jumlah tiket anak-anak
+    <input name="child_quantity" id="child-quantity" type="number" min="0" max="100" value="0" required>
+    <small>Rp5.000/orang</small>
+  </label>
+  <label>
+    Jumlah tiket dewasa
+    <input name="adult_quantity" id="adult-quantity" type="number" min="0" max="100" value="1" required>
+    <small>Rp10.000/orang</small>
+  </label>
+</div>
+
+<div class="total-box">
+  <span>Estimasi total pembayaran</span>
+  <strong id="estimated-total">Rp10.000</strong>
+  <small id="total-visitor">Total 1 pengunjung</small>
+</div>
         <label>Catatan (opsional)<textarea name="notes" rows="3" maxlength="500" placeholder="Tulis kebutuhan atau pertanyaan khusus..."></textarea></label>
         <div class="total-box"><span>Estimasi total pembayaran</span><strong id="estimated-total">Rp10.000</strong><small>Biaya dihitung berdasarkan harga contoh pada website.</small></div>
         <label class="upload-label">Bukti transfer (opsional saat pengajuan)
