@@ -64,26 +64,39 @@
       <h3 id="spot-name"></h3>
     </dialog>
 
-    <section class="offers" id="pilihan">
-      <div class="section-wrap">
-        <div class="section-heading"><div><p class="eyebrow">PILIH PENGALAMANMU</p><h2>Tiket & paket wisata</h2></div><p>Harga dan detail di bawah merupakan contoh awal. Sesuaikan dengan ketentuan resmi pengelola.</p></div>
-        <div class="offer-grid">
-          <article class="offer-card">
-            <div class="offer-icon">✿</div><p class="eyebrow">FLEKSIBEL & MUDAH</p><h3>Tiket Masuk</h3>
-            <p class="offer-desc">Akses menikmati area Kebun Refugia dan suasana alamnya.</p>
-            <div class="price">Rp10.000 <small>/ orang</small></div>
-            <button class="text-button choose-ticket" data-kind="ticket">Pilih tiket <span>→</span></button>
-          </article>
-          <article class="offer-card featured">
-            <div class="offer-icon">❀</div><p class="eyebrow">PENGALAMAN LEBIH</p><h3>Paket Wisata</h3>
-            <p class="offer-desc">Pilihan kunjungan bersama untuk pengalaman wisata yang lebih terarah.</p>
-            <div class="price">Rp25.000 <small>/ orang</small></div>
-            <button class="text-button choose-ticket" data-kind="package">Pilih paket <span>→</span></button>
-          </article>
-        </div>
-        <p class="fine-print">*Harga, fasilitas paket, jam operasional, dan ketentuan kunjungan wajib dikonfirmasi kepada pengelola sebelum website dipublikasikan.</p>
+    
+<section class="offers" id="pilihan">
+  <div class="section-wrap">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">PILIH TIKETMU</p>
+        <h2>Pilihan Tiket Masuk</h2>
       </div>
-    </section>
+      <p>Tersedia tiket masuk untuk pengunjung anak-anak dan dewasa.</p>
+    </div>
+
+    <div class="offer-grid">
+      <article class="offer-card">
+        <div class="offer-icon">✿</div>
+        <p class="eyebrow">TIKET ANAK-ANAK</p>
+        <h3>Tiket Anak-anak</h3>
+        <p class="offer-desc">Tiket masuk untuk pengunjung kategori anak-anak.</p>
+        <div class="price">Rp5.000 <small>/ orang</small></div>
+        <button class="text-button choose-ticket" data-kind="child">Pilih tiket <span>→</span></button>
+      </article>
+
+      <article class="offer-card featured">
+        <div class="offer-icon">❀</div>
+        <p class="eyebrow">TIKET DEWASA</p>
+        <h3>Tiket Dewasa</h3>
+        <p class="offer-desc">Tiket masuk untuk pengunjung kategori dewasa.</p>
+        <div class="price">Rp10.000 <small>/ orang</small></div>
+        <button class="text-button choose-ticket" data-kind="adult">Pilih tiket <span>→</span></button>
+      </article>
+    </div>
+  </div>
+</section>
+
 
     <section class="booking-section section-wrap" id="reservasi">
       <div class="booking-aside"><p class="eyebrow">PESAN KUNJUNGAN</p><h2>Mulai rencanakan<br><em>hari istimewamu.</em></h2><p>Isi data reservasi dengan benar. Admin akan memeriksa pesanan dan pembayaranmu sebelum reservasi dikonfirmasi.</p>
@@ -100,13 +113,13 @@
           <label>Tanggal kunjungan *<input name="visit_date" type="date" required></label>
           <label>Jenis reservasi *
             <select name="booking_type" id="booking-type" required>
-              <option value="Tiket Masuk">Tiket Masuk</option><option value="Paket Wisata">Paket Wisata</option>
-            </select>
+  <option value="Tiket Anak-anak">Tiket Anak-anak</option>
+  <option value="Tiket Dewasa">Tiket Dewasa</option>
+</select>
           </label>
         </div>
         <div class="field-row">
           <label>Jumlah pengunjung *<input name="quantity" type="number" min="1" max="100" value="1" required></label>
-          <label>Nama paket (jika memilih paket)<input name="package_name" id="package-name" maxlength="100" placeholder="Contoh: Paket Edukasi"></label>
         </div>
         <label>Catatan (opsional)<textarea name="notes" rows="3" maxlength="500" placeholder="Tulis kebutuhan atau pertanyaan khusus..."></textarea></label>
         <div class="total-box"><span>Estimasi total pembayaran</span><strong id="estimated-total">Rp10.000</strong><small>Biaya dihitung berdasarkan harga contoh pada website.</small></div>
