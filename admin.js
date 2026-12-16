@@ -39,7 +39,14 @@ function renderRows(){
   if(!list.length){tbody.innerHTML='<tr><td colspan="7">Belum ada data reservasi yang sesuai.</td></tr>';return;}
   tbody.innerHTML=list.map(r=>`<tr>
     <td><b>${esc(r.booking_code)}</b><br>${esc(r.customer_name)}<br><small>${esc(r.phone)}</small></td>
-    <td>${esc(r.visit_date)}</td><td>${esc(r.booking_type)}<br>${r.quantity} orang${r.package_name?`<br><small>${esc(r.package_name)}</small>`:""}</td>
+    <td>${esc(r.visit_date)}</td><td>
+  ${r.booking_type === "Tiket Anak-anak & Dewasa" ||
+    r.booking_type === "Tiket Anak-anak" ||
+    r.booking_type === "Tiket Dewasa"
+    ? `${r.child_quantity ?? 0} anak-anak<br>${r.adult_quantity ?? 0} dewasa<br><small>Total ${r.quantity} orang</small>`
+    : `${esc(r.booking_type)}<br>${r.quantity} orang`
+  }
+</td>
     <td>${rupiah(r.total_amount)}</td><td>${esc(r.payment_status)}<br>${r.payment_proof_path?`<button class="small-link" data-proof="${esc(r.payment_proof_path)}">Lihat bukti</button>`:"<small>Belum ada bukti</small>"}</td>
     <td><select class="row-status" data-id="${esc(r.id)}"><option ${r.status==="Menunggu pembayaran"?"selected":""}>Menunggu pembayaran</option><option ${r.status==="Menunggu verifikasi"?"selected":""}>Menunggu verifikasi</option><option ${r.status==="Dikonfirmasi"?"selected":""}>Dikonfirmasi</option><option ${r.status==="Ditolak"?"selected":""}>Ditolak</option></select></td>
     <td><button class="small-button save-status" data-id="${esc(r.id)}">Simpan</button></td>
